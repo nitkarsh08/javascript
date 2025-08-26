@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Counter with Input</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: Arial, sans-serif; padding: 2rem; }
+    .box { display:inline-block; padding:1rem 1.5rem; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.08); }
+    button { margin: .25rem; padding: .5rem 1rem; font-size: 1rem; }
+    input { margin: .25rem; padding: .5rem; font-size: 1rem; width: 80px; text-align: center; }
+    #value { font-weight: 700; font-size: 1.5rem; margin-left: .5rem; }
+  </style>
+</head>
+<body>
+  <h1>Counter Demo (React on Input)</h1>
+
+  <div class="box">
+    <div>Current value: <span id="value">0</span></div>
+    <div style="margin-top: .75rem;">
+      <button id="incBtn">Increment</button>
+      <button id="decBtn">Decrement</button>
+      <button id="resetBtn">Reset</button>
+      <br><br>
+      <input id="numInput" type="number" placeholder="Enter number" />
+    </div>
+  </div>
+
+  <script>
+    // createCounter closure
+    function createCounter(init) {
+      let current = init;
+      return {
+        increment() { current += 1; return current; },
+        decrement() { current -= 1; return current; },
+        reset()     { current = init; return current; },
+        setValue(v) { current = v; return current; }, // NEW: set value directly
+        getValue()  { return current; }
+      };
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const counter = createCounter(0);
+      const valueEl = document.getElementById('value');
+      const incBtn = document.getElementById('incBtn');
+      const decBtn = document.getElementById('decBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const numInput = document.getElementById('numInput');
+
+      function refresh(v) { valueEl.textContent = v; }
+
+      incBtn.addEventListener('click', () => refresh(counter.increment()));
+      decBtn.addEventListener('click', () => refresh(counter.decrement()));
+      resetBtn.addEventListener('click', () => refresh(counter.reset()));
+
+      // React on input number (live update as user types)
+      numInput.addEventListener('input', (e) => {
+        const newVal = Number(e.target.value);
+        if (!isNaN(newVal)) {
+          refresh(counter.setValue(newVal));
+        }
+      });
+    });
+  </script>
+</body>
+</html>
